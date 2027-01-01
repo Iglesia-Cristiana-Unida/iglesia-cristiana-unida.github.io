@@ -70,6 +70,13 @@ const ICU = {
       { nombre: 'Argentina', bandera: 'ar', lugares: ['Mendoza', 'Cipolletti'] },
       { nombre: 'Brasil', bandera: 'br', lugares: ['Atibaia'] },
     ],
+    // Invitación a abrir una obra nueva
+    obra: {
+      titulo: '¿Quieres una obra en tu ciudad?',
+      texto: 'También estamos en muchas otras ciudades y pueblos, y vamos donde se pida abrir una obra. Contáctanos por teléfono o por correo.',
+      boton: 'Escribir por WhatsApp', mensaje: 'Hola, quisiera pedir que se abra una obra de la ICU en mi ciudad: ',
+      correo: 'secretariageneral.icu@gmail.com',
+    },
   },
 
   // Sección del Grupo Redentor

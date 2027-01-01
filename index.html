@@ -74,6 +74,8 @@ button,.vi{color:#ffd57a;background:var(--c3);box-shadow:var(--b3)}.bt:hover,but
 /* Dónde estamos */
 #donde{padding:var(--e4) var(--e3)}#donde h2{font:var(--t32);text-align:center;margin-bottom:var(--e3)}#wp{display:grid;gap:var(--e4)}#wp h3{display:flex;align-items:center;gap:var(--e1);font:var(--t20);margin-bottom:var(--e2)}#wp img{width:24px;height:16px;object-fit:cover;border-radius:2px}
 #wp ul{display:flex;flex-wrap:wrap;gap:var(--e1)}#wp li{padding:var(--e1) var(--e2);border-radius:16px;font-weight:600}
+#obra{margin-top:var(--e4);padding:var(--e3) var(--e2);text-align:center}#obra h3{font:var(--t24);margin-bottom:var(--e1)}#obra>p{max-width:640px;margin:0 auto}#obra .bt{max-width:400px;margin:var(--e3) auto var(--e2)}
+.dt{display:flex;flex-wrap:wrap;justify-content:center;gap:0 var(--e3)}.dt a{padding:12px 0;font-weight:700;text-decoration:underline;text-decoration-color:var(--oro);text-decoration-thickness:2px;text-underline-offset:6px;overflow-wrap:anywhere}
 dl{display:grid;gap:var(--e2)}dt{font:var(--t14);color:var(--tx2)}dd{margin:0;font-weight:700}dd.n{font:var(--t32);font-size:clamp(24px,8vw,32px);color:var(--oro)}
 .re{gap:var(--e2)}.re li{display:grid;grid-template-columns:96px 56px 1fr;gap:0 var(--e1);padding-bottom:var(--e2);border-bottom:1px solid rgba(255,236,196,.14)}.re li:last-child{border:0;padding:0}
 .re b{font-weight:700;color:var(--oro)}.re time{font-weight:700}.re em{display:inline-block;font:700 14px/24px Mont,sans-serif;background:var(--c3);box-shadow:var(--b3);color:#ffd57a;padding:0 var(--e1);border-radius:8px;white-space:nowrap}
@@ -91,7 +93,7 @@ footer{padding:var(--e6) var(--e3) calc(56px + env(safe-area-inset-bottom));text
 #jesus,#creemos,#donde{grid-column:1/-1;padding:var(--e6) var(--e5)}#jesus h2,#creemos h2,#donde h2{font:var(--t40)}#wp{grid-template-columns:2fr 1fr 1fr}#jesus ol{grid-template-columns:repeat(4,1fr)}#jesus h3{min-height:48px}
 #cp{grid-template-columns:repeat(3,1fr);gap:var(--e3)}#cp details{padding:var(--e1) var(--e3)}#cp summary{cursor:default;pointer-events:none}#cp summary::after{display:none}.ho{padding:var(--e4)}}
 @media(min-width:1100px){h1{font:var(--t56)}}
-@media(max-width:430px){.l{gap:var(--e1)}#grupo{padding:var(--e3) var(--e2)}#grupo ul{gap:var(--e1)}#grupo .l{padding:var(--e2) var(--e1)}.re li{grid-template-columns:88px 48px 1fr}}
+@media(max-width:430px){#bm{font-size:14px}.l{gap:var(--e1)}#grupo{padding:var(--e3) var(--e2)}#grupo ul{gap:var(--e1)}#grupo .l{padding:var(--e2) var(--e1)}.re li{grid-template-columns:88px 48px 1fr}}
 @media(prefers-reduced-transparency:reduce){.v1{background:#2a231a;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style></head><body>
@@ -109,7 +111,7 @@ footer{padding:var(--e6) var(--e3) calc(56px + env(safe-area-inset-bottom));text
 </div>
 <section class="v1" id="jesus"><h2 id="jt"></h2><ol id="jp"></ol><a class="bt" id="jb"></a></section>
 <section class="v1" id="creemos"><h2 id="ct"></h2><p id="cx"></p><div id="cp"></div></section>
-<section class="v1" id="donde"><h2 id="wt"></h2><div id="wp"></div></section>
+<section class="v1" id="donde"><h2 id="wt"></h2><div id="wp"></div><div class="v2" id="obra"><h3 id="bt"></h3><p id="bx"></p><a class="bt" id="bw"></a><p class="dt"><a id="bf"></a><a id="bm"></a></p></div></section>
 <section class="v1 ho" id="oracion"><h2 id="ot"></h2><p class="bi" id="ov"></p><p class="bc" id="oc"></p><p id="ox"></p><a class="bt" id="ob"></a></section>
 <section class="v1 ho" id="ofrendas"><h2>Ofrendas y aportes</h2><dl id="of"></dl><button id="copiar" type="button">Copiar datos</button><a class="dir" id="comp">Enviar comprobante por WhatsApp</a></section>
 <section class="v1 ho"><h2>Nuestras reuniones</h2><ul class="re" id="re"></ul><p class="nota">Horarios en hora de Chile.</p><a class="bt vi" id="gr"></a><p class="co">Contacto por WhatsApp</p><a class="dir" id="dir"></a></section>
@@ -149,6 +151,8 @@ $('cp').innerHTML=Q.puntos.map(x=>`<details class="v2"><summary>${esc(x.nombre)}
 const M=matchMedia('(min-width:900px)'),abre=()=>{for(const e of $('cp').children){e.open=M.matches;e.firstChild.tabIndex=M.matches?-1:0}};abre();M.onchange=abre;
 const W=ICU.donde;$('wt').textContent=W.titulo;
 $('wp').innerHTML=W.paises.map(x=>`<div><h3><img src="img/${esc(x.bandera)}.svg" alt="">${esc(x.nombre)}</h3><ul>${x.lugares.map(l=>`<li class="v2">${esc(l)}</li>`).join('')}</ul></div>`).join('');
+const B=W.obra;$('bt').textContent=B.titulo;$('bx').textContent=B.texto;$('bw').textContent=B.boton;$('bw').href=wa(B.mensaje);
+$('bf').textContent=ICU.contacto;$('bf').href='tel:'+ICU.contacto.replace(/ /g,'');$('bm').textContent=B.correo;$('bm').href='mailto:'+B.correo;
 // versículo del día: cambia a medianoche, hora de Chile
 let V;const dia=()=>{const v=VERSICULOS[Date.parse(fecha(ahora()))/864e5%VERSICULOS.length];if(v===V)return;V=v;$('dv').textContent='«'+v[0]+'»';$('dc').textContent=v[1]};
 $('comparte').onclick=async e=>{const b=e.currentTarget,t=`«${V[0]}»\n${V[1]} (RVR1960)\n\nIglesia Cristiana Unida\n${ICU.direccion}`;
