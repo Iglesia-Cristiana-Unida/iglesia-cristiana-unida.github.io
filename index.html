@@ -75,6 +75,10 @@ button,.vi{color:#ffd57a;background:var(--c3);box-shadow:var(--b3)}.bt:hover,but
 #creemos>p{max-width:640px;margin:0 auto var(--e3);text-align:center;color:var(--tx2)}#cp{display:grid;gap:var(--e2)}
 #cp details{padding:0 var(--e2)}#cp summary{display:flex;align-items:center;justify-content:space-between;gap:var(--e2);min-height:64px;padding:var(--e1) 0;font:var(--t20);cursor:pointer;list-style:none}#cp summary::-webkit-details-marker{display:none}
 #cp summary::after{content:"";width:10px;height:10px;flex:none;border:solid var(--oro);border-width:0 2.5px 2.5px 0;transform:translateY(-3px) rotate(45deg);margin-right:4px;transition:transform .2s}#cp [open] summary::after{transform:translateY(3px) rotate(225deg)}#cp p{padding-bottom:var(--e2)}
+/* Próximas fechas */
+#fechas{padding:var(--e3)}#fl{gap:var(--e1)}#fl li{display:grid;grid-template-columns:64px 1fr;gap:var(--e2);align-items:center;padding:var(--e2)}
+.dd{display:grid;place-items:center;align-content:center;height:72px;border-radius:16px;background:var(--c3);box-shadow:var(--b3);color:#ffd57a;font:700 14px/24px Mont,sans-serif}.dd b{font:var(--t24)}
+#fl .bc{margin:0;font-size:14px}#fl h3{font:700 16px/24px Mont,sans-serif}.lu{font:var(--t14);color:var(--tx2)}
 /* Dónde estamos */
 #donde{padding:var(--e4) var(--e3)}#donde h2{font:var(--t32);text-align:center;margin-bottom:var(--e3)}#wp{display:grid;gap:var(--e4)}#wp h3{display:flex;align-items:center;gap:var(--e1);font:var(--t20);margin-bottom:var(--e2)}#wp img{width:24px;height:16px;object-fit:cover;border-radius:2px}
 #wp ul{display:flex;flex-wrap:wrap;gap:var(--e1)}#wp li{padding:var(--e1) var(--e2);border-radius:16px;font-weight:600}
@@ -94,6 +98,7 @@ footer{padding:var(--e6) var(--e3) calc(56px + env(safe-area-inset-bottom));text
 .logo{justify-self:start;height:136px}h1{font-size:48px;line-height:56px}h1,.vs,.ci{text-align:left}.pa{justify-content:flex-start}.llama{right:-6%}
 /* la columna derecha se estira hasta igualar a la izquierda, sea largo o corto el versículo */
 .der{align-content:stretch;grid-template-rows:auto auto 1fr}.l{min-height:96px}#grupo{display:grid;grid-template-rows:auto auto 1fr}#grupo .l{align-content:center}
+#fechas{grid-column:1/-1;grid-row:3;padding:var(--e4) var(--e5) var(--e5)}#fl{grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:var(--e2)}#fl li{grid-template-columns:1fr;align-content:start}.dd{width:64px}
 #jesus,#creemos,#donde{grid-column:1/-1;padding:var(--e6) var(--e5)}#jesus h2,#creemos h2,#donde h2{font:var(--t40)}#wp{grid-template-columns:2fr 1fr 1fr}#jesus ol{grid-template-columns:repeat(4,1fr)}#jesus h3{min-height:48px}
 #cp{grid-template-columns:repeat(3,1fr);gap:var(--e3)}#cp details{padding:var(--e1) var(--e3)}#cp summary{cursor:default;pointer-events:none}#cp summary::after{display:none}.ho{padding:var(--e4)}}
 @media(min-width:1100px){h1{font:var(--t56)}}
@@ -108,6 +113,7 @@ footer{padding:var(--e6) var(--e3) calc(56px + env(safe-area-inset-bottom));text
  <section class="v1" id="dia"><h2>Versículo del día</h2><p class="bi" id="dv"></p><p class="bc" id="dc"></p><button id="comparte" type="button">Compartir</button></section>
  <a id="vivo"><span id="va"></span><b id="vb"></b><span id="vc"></span><u>Ver en YouTube</u></a>
 </div>
+<section class="v1" id="fechas"><h2 id="ft"></h2><ul id="fl"></ul></section>
 <div class="der">
  <ul id="redes"></ul>
  <section><h2>Más de la iglesia</h2><ul id="mas"></ul></section>

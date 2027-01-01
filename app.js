@@ -37,7 +37,12 @@ let V;const dia=()=>{const v=VERSICULOS[Date.parse(fecha(ahora()))/864e5%VERSICU
 $('comparte').onclick=async e=>{const b=e.currentTarget,t=`«${V[0]}»\n${V[1]} (RVR1960)\n\nIglesia Cristiana Unida\n${ICU.direccion}`;
  if(navigator.share)try{await navigator.share({text:t});return}catch(x){if(x.name==='AbortError')return}
  try{await navigator.clipboard.writeText(t);b.textContent='Versículo copiado'}catch{b.textContent='No se pudo copiar'}setTimeout(()=>b.textContent='Compartir',2500)};
-const tic=()=>{dia();const t=ahora(),c=[];
+// próximas fechas: salen solo las de hoy en adelante
+const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+let Z;const fechas=()=>{const h=fecha(ahora());if(h===Z)return;Z=h;const m=fecha(ahora()+864e5),l=ICU.fechas.avisos.filter(x=>x.fecha>=h).sort((x,y)=>(x.fecha+x.hora).localeCompare(y.fecha+y.hora));
+ $('fechas').hidden=!l.length;$('ft').textContent=ICU.fechas.titulo;
+ $('fl').innerHTML=l.map(x=>{const g=new Date(x.fecha+'T12:00Z');return `<li class="v2"><p class="dd"><b>${g.getUTCDate()}</b>${MES[g.getUTCMonth()]}</p><div><p class="bc">${x.fecha===h?'Hoy':x.fecha===m?'Mañana':D[g.getUTCDay()]} · ${esc(x.hora)} hrs</p><h3>${esc(x.nombre)}</h3><p class="lu">${esc(x.lugar)}</p></div></li>`}).join('')};
+const tic=()=>{dia();fechas();const t=ahora(),c=[];
  for(let i=-1;i<9;i++){const f=fecha(t+i*864e5),g=new Date(f+'T12:00Z').getUTCDay(),e=ICU.especiales.filter(x=>x.fecha===f);
   for(const x of e.length?e:ICU.reuniones.filter(x=>x.envivo&&x.dia===g))c.push({...x,f,g,t:chile(f,x.hora)})}
  c.sort((x,y)=>x.t-y.t);const n=c.find(x=>x.t+ICU.minutosEnVivo*6e4>t);$('vivo').hidden=!n;if(!n)return;

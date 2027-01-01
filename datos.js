@@ -21,6 +21,18 @@ const ICU = {
     { icono: 'revista', nombre: 'Revista Unidos', detalle: 'Léela en tu celular', enlace: 'https://gamalielplagges.github.io/revista-unidos/' },
   ],
 
+  // Próximas fechas importantes. Cada aviso se borra solo cuando pasa su día. Si no queda ninguno, la sección se oculta.
+  fechas: {
+    titulo: 'Próximas fechas',
+    avisos: [
+      { fecha: '2027-01-03', hora: '10:00', nombre: 'Escuela Dominical General', lugar: 'Desde ICU Michaihue' },
+      { fecha: '2027-01-10', hora: '10:00', nombre: 'Escuela Dominical General', lugar: 'Desde ICU Monte Patria' },
+      { fecha: '2027-01-14', hora: '19:30', nombre: 'Asamblea General: Apertura y Santa Cena', lugar: 'ICU Michaihue' },
+      { fecha: '2027-01-15', hora: '19:30', nombre: 'Asamblea General: Mujeres de Fe', lugar: 'ICU Michaihue' },
+      { fecha: '2027-01-16', hora: '18:30', nombre: 'Asamblea General: Clausura y Ordenación Ministerial', lugar: 'ICU Michaihue' },
+    ],
+  },
+
   // Dirección de la página: va en el texto que se comparte con el versículo del día
   direccion: 'https://iglesia-cristiana-unida.github.io/',
 
@@ -113,7 +125,7 @@ const ICU = {
   especiales: [
     { fecha: '2027-01-14', hora: '19:30', nombre: 'Asamblea: culto de apertura y Santa Cena' },
     { fecha: '2027-01-15', hora: '19:30', nombre: 'Asamblea: culto de Mujeres de Fe' },
-    { fecha: '2027-01-16', hora: '18:30', nombre: 'Asamblea: culto de clausura y ordenación pastoral' },
+    { fecha: '2027-01-16', hora: '18:30', nombre: 'Asamblea: culto de clausura y ordenación ministerial' },
   ],
   minutosEnVivo: 120, // tiempo que dice «Estamos en vivo» desde que empieza el culto
   enVivo: 'https://www.youtube.com/@IglesiaCristianaUnida/streams',
