@@ -8,3 +8,5 @@ Página pública con las redes de la Iglesia Cristiana Unida: https://iglesia-cr
 - `img/compartir.jpg`: imagen que aparece al compartir el enlace.
 
 Todo lo que está aquí es público.
+
+La carpeta `michaihue/` es la página de la ICU Michaihue, con su propio `datos.js`: https://iglesia-cristiana-unida.github.io/michaihue/
