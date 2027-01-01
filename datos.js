@@ -62,6 +62,16 @@ const ICU = {
     ],
   },
 
+  // «Dónde estamos». bandera: cl, ar o br
+  donde: {
+    titulo: 'Dónde estamos',
+    paises: [
+      { nombre: 'Chile', bandera: 'cl', lugares: ['Las Compañías', 'Monte Patria', 'Salamanca', 'San Miguel', 'Isla de Maipo', 'Paine', 'San Carlos', 'Tomé', 'San Pedro de la Paz', 'Pucón', 'Villarrica'] },
+      { nombre: 'Argentina', bandera: 'ar', lugares: ['Mendoza', 'Cipolletti'] },
+      { nombre: 'Brasil', bandera: 'br', lugares: ['Atibaia'] },
+    ],
+  },
+
   // Sección del Grupo Redentor
   redentor: {
     titulo: 'Grupo Redentor',
